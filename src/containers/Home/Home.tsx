@@ -22,7 +22,7 @@ const Home = () => {
                         id: idPost,
                     }
                 });
-                setPosts(postArray);
+                setPosts(postArray.reverse());
             }
         }finally {
             setLoading(false);

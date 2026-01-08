@@ -9,18 +9,20 @@ import {useNavigate} from "react-router-dom";
 
 interface Props {
     isEdit?: boolean;
+    initialValues?: IBlogForm;
+    postId?: string | null;
 }
 
 
-const BlogForm: React.FC<Props> = ({isEdit=false}) => {
+const BlogForm: React.FC<Props> = ({isEdit=false,postId=null, initialValues={
+    title: '',
+    description: '',
+    time: ''
+}}) => {
     const [loading, setLoading] = useState<boolean>(false);
     const navigate = useNavigate();
     const {register, handleSubmit, reset, formState: {errors}} = useForm<IBlogForm>({
-        defaultValues: {
-            title: '',
-            description: '',
-            time: ''
-        }
+        defaultValues: initialValues
     });
 
     const onSubmit = async (blog: IBlogForm) => {
@@ -32,15 +34,15 @@ const BlogForm: React.FC<Props> = ({isEdit=false}) => {
         try {
             setLoading(true);
 
-            if (isEdit) {
-                //put
+            if (isEdit && postId) {
+                await axiosAPI.put(`/blog/${postId}.json`, dataToSend);
             } else {
                 await axiosAPI.post('/blog.json', dataToSend);
             }
         }finally {
             setLoading(false);
         }
-        toast.success("Post added successfully!");
+        toast.success(`Post ${isEdit ? "edited" : "added"} successfully!`);
         navigate("/");
         reset();
     }

@@ -2,15 +2,15 @@ import {Button, Card, CardActions, CardContent, Typography} from "@mui/material"
 import type {IBlog} from "../../types";
 import * as React from "react";
 import dayjs from "dayjs";
-import {NavLink, useNavigate, useParams} from "react-router-dom";
+import {NavLink, useParams} from "react-router-dom";
 
 
 interface Props {
     post: IBlog;
+    handleDelete?: () => void;
 }
 
-const BlogCard: React.FC<Props> = ({post}) => {
-    const navigate = useNavigate();
+const BlogCard: React.FC<Props> = ({post, handleDelete}) => {
     const params = useParams<{ id: string }>();
     const isFullPostPage = params.id === post.id;
     return (
@@ -66,7 +66,7 @@ const BlogCard: React.FC<Props> = ({post}) => {
                             size="small"
                             variant="contained"
                             color="warning"
-                            onClick={() => navigate(`/`)}
+                            onClick={handleDelete}
                         >
                             Delete
                         </Button>

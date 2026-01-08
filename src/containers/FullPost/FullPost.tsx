@@ -1,15 +1,17 @@
-import {useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router-dom";
 import {useCallback, useEffect, useState} from "react";
 import axiosAPI from "../../axiosAPI.ts";
 import type {IBlog, IBlogForm} from "../../types";
 import {LinearProgress} from "@mui/material";
 import BlogCard from "../../components/BlogCard/BlogCard.tsx";
+import {toast} from "react-toastify";
 
 
 const FullPost = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const params = useParams<{id: string}>();
     const [post, setPost] = useState<IBlog | null>(null);
+    const navigate = useNavigate();
 
     const fetchOnePost = useCallback(async (id:string) => {
         try {
@@ -30,12 +32,26 @@ const FullPost = () => {
             void fetchOnePost(params.id);
         }
     },[params.id, fetchOnePost]);
+
+    const deletePost = async () => {
+        if (!params.id) return;
+
+        try {
+            setLoading(true);
+            await axiosAPI.delete(`/blog/${params.id}.json`);
+            toast.success("Post deleted successfully!");
+            navigate("/");
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <div>
             {loading && <LinearProgress />}
 
             {!loading && post && (
-                <BlogCard post={post} />
+                <BlogCard post={post} handleDelete={deletePost} />
             )}
         </div>
     );
