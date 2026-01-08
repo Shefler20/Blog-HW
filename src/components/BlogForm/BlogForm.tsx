@@ -35,7 +35,7 @@ const BlogForm: React.FC<Props> = ({isEdit=false}) => {
             if (isEdit) {
                 //put
             } else {
-                await axiosAPI.post('blog.json', dataToSend);
+                await axiosAPI.post('/blog.json', dataToSend);
             }
         }finally {
             setLoading(false);
