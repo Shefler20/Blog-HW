@@ -7,25 +7,27 @@ import NewPost from "./containers/NewPost/NewPost.tsx";
 import EditPost from "./containers/EditPost/EditPost.tsx";
 import Contacts from "./containers/Contacts/Contacts.tsx";
 import AboutUs from "./containers/AboutUs/AboutUs.tsx";
+import FullPost from "./containers/FullPost/FullPost.tsx";
 
 
 const App = () => {
 
   return (
     <>
-      <MainHeader/>
-      <Container maxWidth="md">
-        <Routes>
-          <Route path="/" element={(<Home/>)}/>
-          <Route path="/posts" element={(<Home/>)}/>
-          <Route path="/new-post" element={(<NewPost/>)}/>
-          <Route path="/post/:id/edit" element={(<EditPost/>)}/>
-          <Route path="/contacts" element={(<Contacts/>)}/>
-          <Route path="/about-us" element={(<AboutUs/>)}/>
+        <MainHeader/>
+        <Container maxWidth="md">
+            <Routes>
+                <Route path="/" element={(<Home/>)}/>
+                <Route path="/posts" element={(<Home/>)}/>
+                <Route path="/new-post" element={(<NewPost/>)}/>
+                <Route path="/post/:id" element={(<FullPost/>)}/>
+                <Route path="/post/:id/edit" element={(<EditPost/>)}/>
+                <Route path="/contacts" element={(<Contacts/>)}/>
+                <Route path="/about-us" element={(<AboutUs/>)}/>
 
-          <Route path="*" element={(<PageNotFound/>)}/>
-        </Routes>
-      </Container>
+                <Route path="*" element={(<PageNotFound/>)}/>
+            </Routes>
+        </Container>
     </>
   )
 };
