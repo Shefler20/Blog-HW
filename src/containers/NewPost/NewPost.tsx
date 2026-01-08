@@ -1,10 +1,11 @@
+import BlogForm from "../../components/BlogForm/BlogForm.tsx";
 
 
 const NewPost = () => {
     return (
-        <div>
-            NewPost
-        </div>
+        <>
+            <BlogForm />
+        </>
     );
 };
 

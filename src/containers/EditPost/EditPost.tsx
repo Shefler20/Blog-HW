@@ -1,9 +1,10 @@
+import BlogForm from "../../components/BlogForm/BlogForm.tsx";
 
 
 const EditPost = () => {
     return (
         <div>
-            Edit
+            <BlogForm isEdit={true} />
         </div>
     );
 };
