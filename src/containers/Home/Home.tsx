@@ -1,8 +1,9 @@
 import {useCallback, useEffect, useState} from "react";
 import axiosAPI from "../../axiosAPI.ts";
 import type {IBlog, IBlogAPI} from "../../types";
-import {Grid, LinearProgress, Typography} from "@mui/material";
+import {Button, CardActions, Grid, LinearProgress, Typography} from "@mui/material";
 import BlogCard from "../../components/BlogCard/BlogCard.tsx";
+import {NavLink} from "react-router-dom";
 
 
 const Home = () => {
@@ -42,7 +43,18 @@ const Home = () => {
             <Grid container spacing={2} sx={{mt:3}}>
                 {posts.map(post => (
                     <Grid size={12} key={post.id} sx={{mb:3}}>
-                        <BlogCard post={post}/>
+                        <BlogCard post={post}>
+                            <CardActions sx={{ justifyContent: "flex-end" }}>
+                                <Button size="small"
+                                        variant="contained"
+                                        sx={{backgroundColor: "grey.700"}}
+                                        component={NavLink}
+                                        to={`/post/${post.id}`}
+                                >
+                                    Read More
+                                </Button>
+                            </CardActions>
+                        </BlogCard>
                     </Grid>
                 ))}
             </Grid>

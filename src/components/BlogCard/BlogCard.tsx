@@ -1,18 +1,16 @@
-import {Button, Card, CardActions, CardContent, Typography} from "@mui/material";
+import { Card, CardContent, Typography} from "@mui/material";
 import type {IBlog} from "../../types";
 import * as React from "react";
 import dayjs from "dayjs";
-import {NavLink, useParams} from "react-router-dom";
+import type {PropsWithChildren} from "react";
 
-
-interface Props {
+interface Props extends PropsWithChildren{
     post: IBlog;
     handleDelete?: () => void;
 }
 
-const BlogCard: React.FC<Props> = ({post, handleDelete}) => {
-    const params = useParams<{ id: string }>();
-    const isFullPostPage = params.id === post.id;
+const BlogCard: React.FC<Props> = ({post, children}) => {
+
     return (
         <Card
             sx={{
@@ -33,46 +31,8 @@ const BlogCard: React.FC<Props> = ({post, handleDelete}) => {
                 <Typography variant="h6" component="h2" mb={2} fontWeight="bold">
                     {post.title}
                 </Typography>
-
-                {isFullPostPage &&
-                    <Typography variant="h6" component="h2" mb={2} fontWeight="bold">
-                        {post.description}
-                    </Typography>}
             </CardContent>
-
-            <CardActions sx={{ justifyContent: "flex-end" }}>
-                {!isFullPostPage &&
-                    <Button size="small"
-                            variant="contained"
-                            sx={{backgroundColor: "grey.700"}}
-                            component={NavLink}
-                            to={`/post/${post.id}`}
-                    >
-                        Read More
-                    </Button>
-                }
-
-                {isFullPostPage &&
-                    <>
-                        <Button size="small"
-                                variant="contained"
-                                color="info"
-                                component={NavLink}
-                                to={`/post/${post.id}/edit`}
-                        >
-                            Edit
-                        </Button>
-                        <Button
-                            size="small"
-                            variant="contained"
-                            color="warning"
-                            onClick={handleDelete}
-                        >
-                            Delete
-                        </Button>
-                    </>
-                }
-            </CardActions>
+                {children}
         </Card>
     );
 };

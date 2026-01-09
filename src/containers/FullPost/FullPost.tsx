@@ -1,8 +1,8 @@
-import {useNavigate, useParams} from "react-router-dom";
+import {NavLink, useNavigate, useParams} from "react-router-dom";
 import {useCallback, useEffect, useState} from "react";
 import axiosAPI from "../../axiosAPI.ts";
 import type {IBlog, IBlogForm} from "../../types";
-import {LinearProgress} from "@mui/material";
+import {Button, CardActions, LinearProgress, Typography} from "@mui/material";
 import BlogCard from "../../components/BlogCard/BlogCard.tsx";
 import {toast} from "react-toastify";
 
@@ -51,7 +51,30 @@ const FullPost = () => {
             {loading && <LinearProgress />}
 
             {!loading && post && (
-                <BlogCard post={post} handleDelete={deletePost} />
+                <BlogCard post={post} >
+                    <Typography variant="h6" component="h2" mb={2} fontWeight="bold">
+                        {post.description}
+                    </Typography>
+                    <CardActions sx={{ justifyContent: "flex-end" }}>
+                        <Button size="small"
+                                variant="contained"
+                                color="info"
+                                component={NavLink}
+                                to={`/post/${post.id}/edit`}
+                        >
+                            Edit
+                        </Button>
+                        <Button
+                            size="small"
+                            variant="contained"
+                            color="warning"
+                            onClick={deletePost}
+                        >
+                            Delete
+                        </Button>
+                    </CardActions>
+                </BlogCard>
+
             )}
         </div>
     );
