@@ -1,4 +1,4 @@
-import {NavLink, useNavigate, useParams} from "react-router-dom";
+import {NavLink, Outlet, useMatch, useNavigate, useParams} from "react-router-dom";
 import {useCallback, useEffect, useState} from "react";
 import axiosAPI from "../../axiosAPI.ts";
 import type {IBlog, IBlogForm} from "../../types";
@@ -12,6 +12,7 @@ const FullPost = () => {
     const params = useParams<{id: string}>();
     const [post, setPost] = useState<IBlog | null>(null);
     const navigate = useNavigate();
+    const isEditPage = useMatch("/post/:id/edit");
 
     const fetchOnePost = useCallback(async (id:string) => {
         try {
@@ -56,14 +57,15 @@ const FullPost = () => {
                         {post.description}
                     </Typography>
                     <CardActions sx={{ justifyContent: "flex-end" }}>
-                        <Button size="small"
-                                variant="contained"
-                                color="info"
-                                component={NavLink}
-                                to={`/post/${post.id}/edit`}
-                        >
-                            Edit
-                        </Button>
+                        {!isEditPage &&
+                            <Button size="small"
+                                    variant="contained"
+                                    color="info"
+                                    component={NavLink}
+                                    to={`/post/${post.id}/edit`}
+                            >
+                                Edit
+                            </Button>}
                         <Button
                             size="small"
                             variant="contained"
@@ -74,8 +76,8 @@ const FullPost = () => {
                         </Button>
                     </CardActions>
                 </BlogCard>
-
             )}
+            <Outlet/>
         </div>
     );
 };
